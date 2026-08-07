@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta tomada del cartel */
+  --color-tinta: #2b1a24; /* ciruela casi negro, el de los títulos */
+  --color-tinta-suave: #5a4450;
+  /* Oscurecido a propósito: en #8d7a85 el texto chico sobre blanco quedaba en
+     4.0:1 y no llegaba al 4.5:1 que pide WCAG AA. Así da 5.3:1. */
+  --color-tinta-tenue: #7a6672;
+  --color-crema: #f3f2f0; /* el fondo del cartel */
+  --color-crema-oscuro: #e6e3de;
+  --color-amarillo: #f0c24b; /* el bloque y el degradé de abajo */
+  --color-amarillo-claro: #f9e6b4;
+  --color-amarillo-oscuro: #c9992c;
+
+  /* Las dos fuentes las inyecta next/font desde layout.tsx */
+  --font-sans: var(--fuente-cuerpo), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--fuente-titulo), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-crema text-tinta antialiased;
+}
+
+/*
+  Los títulos del cartel son Anton en mayúscula, bien apretados.
+  Anton ya es condensada, así que solo hace falta ajustar el interletrado.
+*/
+.titulo {
+  font-family: var(--font-titulo);
+  @apply uppercase leading-[0.92] tracking-[0.01em];
+}
+
+/*
+  El otro recurso tipográfico del cartel: mayúsculas chicas, negrita y
+  muy espaciadas ("CONSULTÁ POR DISPONIBILIDAD!").
+*/
+.epigrafe {
+  @apply text-xs font-bold uppercase tracking-[0.18em];
+}
+
+/* El corte en diagonal, que es la firma visual del cartel. */
+.cuna-diagonal {
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+/* Resaltado amarillo tipo marcador, para los precios. */
+.resaltado {
+  @apply bg-amarillo/45 px-1.5 py-0.5;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* En iOS, un input con font-size < 16px hace que el navegador haga zoom solo
+   al enfocarlo. Como casi todo el uso es desde el celular, lo evitamos. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

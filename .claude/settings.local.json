@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Write-Output \"node: $\\(node -v\\)\"; Write-Output \"npm: $\\(npm -v\\)\"; Write-Output \"git: $\\(git --version\\)\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\fszym\\\\OneDrive\\\\Documentos\\\\Programación\\\\WEB Martu\"; Get-ChildItem -Recurse -File src, supabase | Select-Object @{n='Archivo';e={$_.FullName.Replace\\(\"$PWD\\\\\",\"\"\\)}}, @{n='Lineas';e={\\(Get-Content $_.FullName | Measure-Object -Line\\).Lines}})",
+      "PowerShell(npm view @netlify/plugin-nextjs version time.modified peerDependencies 2>&1)",
+      "WebSearch",
+      "Read(//c/Users/fszym/AppData/Local/Temp/claude/C--Users-fszym-OneDrive-Documentos-Programaci-n-WEB-Martu/a823ad57-ca99-46c1-b284-528dfa1f1aaa/scratchpad/netlifyplug/**)",
+      "Bash(tar -xzf netlify-plugin-nextjs-5.15.13.tgz)",
+      "Bash(node -e \"const p=require\\('./package/package.json'\\);console.log\\(JSON.stringify\\({version:p.version,peer:p.peerDependencies,engines:p.engines},null,2\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const f=require\\('./.next/server/functions-config-manifest.json'\\);console.log\\(JSON.stringify\\(f\\).slice\\(0,500\\)\\)\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3122 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Start-Sleep 1; \"ok\")",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\fszym\\\\OneDrive\\\\Documentos\\\\Programación\\\\WEB Martu\"; Remove-Item -Recurse -Force src\\\\app\\\\zz-preview -Confirm:$false; Get-NetTCPConnection -LocalPort 3133 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Start-Sleep 1; if \\(Test-Path src\\\\app\\\\zz-preview\\) { \"PREVIEW SIGUE\" } else { \"preview borrado, puerto libre\" })"
+    ]
+  }
+}

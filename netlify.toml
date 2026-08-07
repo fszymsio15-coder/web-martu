@@ -1,0 +1,20 @@
+# Configuración de Netlify.
+#
+# Netlify detecta Next.js solo e instala su runtime (@netlify/plugin-nextjs)
+# sin que haga falta declararlo. Igual lo dejamos explícito para que el deploy
+# no dependa de la autodetección.
+#
+# OJO: las variables NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY
+# NO van acá (este archivo sí se sube a git). Se cargan desde el panel de
+# Netlify. Ver README, sección "Deploy a Netlify".
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next 16 pide Node 20.9 o superior.
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
