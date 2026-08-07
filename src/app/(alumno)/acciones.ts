@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { avisarWhatsapp } from "@/lib/callmebot";
+import { formatearFecha, formatearRango } from "@/lib/fechas";
 
 export type Resultado = { error: string | null; ok: string | null };
 
@@ -33,6 +35,40 @@ export async function reservarTurno(
 
   if (error) {
     return { error: traducirError(error.code, error.message), ok: null };
+  }
+
+  // Aviso por WhatsApp de que se reservó un turno. Es un "extra": si algo
+  // acá adentro falla, no tiene que tirar abajo la reserva ya confirmada.
+  try {
+    const [{ data: horario }, { data: datosUsuario }] = await Promise.all([
+      supabase
+        .from("horarios")
+        .select("fecha, hora_inicio, hora_fin")
+        .eq("id", horarioId)
+        .single(),
+      supabase.auth.getUser(),
+    ]);
+
+    let nombreAlumno = "Un alumno";
+    if (datosUsuario.user) {
+      const { data: perfil } = await supabase
+        .from("profiles")
+        .select("nombre")
+        .eq("id", datosUsuario.user.id)
+        .single();
+      if (perfil?.nombre) nombreAlumno = perfil.nombre;
+    }
+
+    if (horario) {
+      const mensaje =
+        `📅 Nuevo turno reservado\n` +
+        `Alumno: ${nombreAlumno}\n` +
+        `Día: ${formatearFecha(horario.fecha)}\n` +
+        `Hora: ${formatearRango(horario.hora_inicio, horario.hora_fin)}`;
+      await avisarWhatsapp(mensaje);
+    }
+  } catch (avisoError) {
+    console.error("No se pudo armar/mandar el aviso de WhatsApp", avisoError);
   }
 
   revalidatePath("/horarios");
